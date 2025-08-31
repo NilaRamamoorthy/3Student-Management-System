@@ -1,0 +1,11 @@
+{% extends 'students/base.html' %}
+
+{% block title %}Logged Out{% endblock %}
+
+{% block content %}
+<div class="alert alert-success mt-3">
+    You have successfully logged out.
+</div>
+<a href="{% url 'students:login' %}" class="btn btn-primary">Login Again</a>
+<a href="{% url 'students:student_list' %}" class="btn btn-secondary">Go to Home</a>
+{% endblock %}

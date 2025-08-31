@@ -1,0 +1,23 @@
+{% extends 'students/base.html' %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<h2>Students</h2>
+<a class="btn btn-primary mb-3" href="{% url 'students:student_add' %}">Add Student</a>
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th><th>Age</th><th>Email</th><th>Actions</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student.name }}</td>
+        <td>{{ student.age }}</td>
+        <td>{{ student.email }}</td>
+        <td>
+            <a href="{% url 'students:student_detail' student.pk %}" class="btn btn-info btn-sm">View</a>
+            <a href="{% url 'students:student_edit' student.pk %}" class="btn btn-warning btn-sm">Edit</a>
+            <a href="{% url 'students:student_delete' student.pk %}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
